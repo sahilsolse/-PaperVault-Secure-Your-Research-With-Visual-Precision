@@ -1,0 +1,26 @@
+1-password column missing from file table
+#bug: when signing up, if you didn't choose a pattern, you are able loging in without choosing a pattern?
+#ALTER TABLE users ADD COLUMN is_verified TINYINT(1) DEFAULT 0;
+2-composer require phpmailer/phpmailer
+composer require tecnickcom/tcpdf
+
+3-email auth
+Enable 2-Step Verification on your Google account:
+Go to Google My Account.
+Turn on 2-Step Verification.
+Generate an App Password:
+Click on App passwords.
+Choose Mail as the app and Other (Custom) as the device.
+Copy the generated password and use it in your config.php instead of your regular password.
+
+4-install docker
+
+CREATE TABLE password_resets (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT,
+    token VARCHAR(255) UNIQUE NOT NULL,
+    expiry INT NOT NULL,
+    FOREIGN KEY (user_id) REFERENCES users(id)
+);
+ALTER TABLE `file` ADD `data` TEXT NULL AFTER `password`;
+ALTER TABLE `password_resets` CHANGE `token` `token` TEXT CHARACTER SET utf8 COLLATE utf8_bin NULL;
